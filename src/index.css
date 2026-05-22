@@ -1,0 +1,320 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Kanit", system-ui, -apple-system, sans-serif;
+  --font-mono: "Kanit", monospace;
+}
+
+/* ==========================================================================
+   GLOBAL TRANSITIONS AND CONTAINER CONFIGURATIONS (BOOTSTRAP 5 SHADOWS & RADII)
+   ========================================================================== */
+
+#app-root-container {
+  font-family: "Kanit", sans-serif !important;
+  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#app-root-container.light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+#app-root-container:not(.light) ::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+
+/* ==========================================================================
+   LIGHT MODE (WHITE MODE) OVERRIDES - PREMIUM BOOTSTRAP 5 PLATINUM
+   ========================================================================== */
+
+#app-root-container.light {
+  background-color: #f8fafc; /* Bootstrap 5 light background */
+  color: #212529; /* Bootstrap 5 dark text */
+}
+
+/* Headers & Branding Row */
+#app-root-container.light #app-header {
+  background-color: #ffffff;
+  border-color: #dee2e6; /* Bootstrap 5 border color */
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+#app-root-container.light #app-header h1 {
+  color: #212529;
+}
+
+#app-root-container.light #app-header p {
+  color: #495057;
+}
+
+#app-root-container.light #app-header .border-slate-900 {
+  border-color: #dee2e6;
+}
+
+/* Bootstrap 5 Inspired White Cards */
+#app-root-container.light .bg-slate-900,
+#app-root-container.light .bg-slate-900\/40 {
+  background-color: #ffffff;
+  border-color: #dee2e6;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05); /* Soft premium shadow */
+}
+
+#app-root-container.light .bg-slate-950 {
+  background-color: #f8fafc;
+  border-color: #dee2e6;
+}
+
+/* Border Overrides for clean table layouts */
+#app-root-container.light .border-slate-800,
+#app-root-container.light .border-slate-900,
+#app-root-container.light .border-slate-850,
+#app-root-container.light .border-slate-700 {
+  border-color: #e9ecef; /* Clean light border */
+}
+
+/* Typography elements */
+#app-root-container.light .text-slate-100 {
+  color: #212529;
+}
+
+#app-root-container.light .text-slate-200 {
+  color: #343a40;
+}
+
+#app-root-container.light .text-slate-300 {
+  color: #495057;
+}
+
+#app-root-container.light .text-slate-400 {
+  color: #6c757d;
+}
+
+#app-root-container.light .text-slate-500 {
+  color: #adb5bd;
+}
+
+/* Navigation tabs bootstrap style */
+#app-root-container.light #navigation-tabs {
+  border-color: #dee2e6;
+}
+
+#app-root-container.light #navigation-tabs button {
+  color: #495057;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+}
+
+#app-root-container.light #navigation-tabs button:hover {
+  color: #0d6efd; /* Bootstrap 5 Primary Blue */
+  background-color: #f8fafc;
+  border-color: #dee2e6;
+}
+
+#app-root-container.light #navigation-tabs button.border-indigo-500 {
+  color: #0d6efd;
+  border-color: #0d6efd;
+  background-color: rgba(13, 110, 253, 0.05);
+}
+
+/* Form inputs & select dropdowns - exact copy of Bootstrap 5 .form-control */
+#app-root-container.light input[type="text"],
+#app-root-container.light input[type="number"],
+#app-root-container.light select {
+  background-color: #ffffff !important;
+  color: #212529 !important;
+  border-width: 1px !important;
+  border-color: #ced4da !important;
+  border-radius: 0.375rem !important; /* Bootstrap 5 border radius */
+  font-family: "Kanit", sans-serif !important;
+  padding: 0.375rem 0.75rem !important;
+  font-size: 0.875rem !important;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out !important;
+}
+
+#app-root-container.light input[type="text"]:focus,
+#app-root-container.light input[type="number"]:focus,
+#app-root-container.light select:focus {
+  border-color: #86b7fe !important;
+  outline: 0 !important;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25) !important; /* Bootstrap 5 Focus Ring */
+}
+
+#app-root-container.light select option {
+  background-color: #ffffff !important;
+  color: #212529 !important;
+}
+
+/* Validation status structures - clean soft Bootstrap theme colors */
+#app-root-container.light .bg-emerald-950\/20 {
+  background-color: #d1e7dd !important; /* Bootstrap 5 soft success green */
+  border-color: #a3cfbb !important;
+  color: #0f5132 !important;
+}
+
+#app-root-container.light .bg-red-950\/20 {
+  background-color: #f8d7da !important; /* Bootstrap 5 soft danger red */
+  border-color: #f5c2c7 !important;
+  color: #842029 !important;
+}
+
+#app-root-container.light .bg-indigo-950\/20 {
+  background-color: #cff4fc !important; /* Bootstrap 5 soft info cyan */
+  border-color: #b6effb !important;
+  color: #055160 !important;
+}
+
+#app-root-container.light .text-indigo-400 {
+  color: #0d6efd; /* Bootstrap 5 Primary Blue */
+}
+
+#app-root-container.light .text-indigo-300 {
+  color: #0a58ca;
+}
+
+#app-root-container.light .text-emerald-400 {
+  color: #198754; /* Bootstrap 5 Success Green */
+}
+
+#app-root-container.light .bg-indigo-500\/10 {
+  background-color: rgba(13, 110, 253, 0.1);
+  color: #0d6efd;
+  border-color: rgba(13, 110, 253, 0.2);
+}
+
+#app-root-container.light .bg-emerald-500\/10 {
+  background-color: rgba(25, 135, 84, 0.1);
+  color: #198754;
+  border-color: rgba(25, 135, 84, 0.2);
+}
+
+#app-root-container.light .bg-amber-500\/10 {
+  background-color: #fff3cd; /* Bootstrap 5 soft warning dynamic yellow */
+  color: #664d03;
+  border-color: #ffecb5;
+}
+
+#app-root-container.light .text-amber-300 {
+  color: #664d03;
+}
+
+#app-root-container.light .bg-slate-900.border.border-slate-800.rounded-lg.p-1 {
+  background-color: #e9ecef;
+  border-color: #dee2e6;
+}
+
+#app-root-container.light .text-slate-400.hover\:text-slate-200:hover {
+  color: #212529;
+}
+
+/* Maintain dark mode appearance inside C# coding tabs for high readability syntax */
+#app-root-container.light #code-files-list button.bg-slate-900 {
+  background-color: #ffffff;
+  color: #212529;
+}
+#app-root-container.light #code-files-list button.bg-slate-950 {
+  background-color: #f8fafc;
+  color: #495057;
+}
+
+#app-root-container.light #code-files-list {
+  background-color: transparent;
+}
+
+#app-root-container.light .bg-slate-900.border.border-slate-800.rounded-xl.p-5 {
+  background-color: #ffffff;
+  border-color: #dee2e6;
+}
+
+#app-root-container.light .h-\[525px\]\.overflow-hidden {
+  background-color: #ffffff;
+  border-color: #dee2e6;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+}
+
+#app-root-container.light .h-\[525px\] .bg-slate-900\/40 {
+  background-color: #f8fafc;
+}
+
+#app-root-container.light .h-\[525px\] .text-slate-300 {
+  color: #212529;
+}
+
+#app-root-container.light .h-\[525px\] .text-indigo-400 {
+  color: #0d6efd;
+}
+
+/* Footer style map */
+#app-root-container.light #app-footer {
+  border-color: #dee2e6;
+  background-color: #ffffff;
+  box-shadow: 0 -0.125rem 0.25rem rgba(0, 0, 0, 0.05);
+}
+
+#app-root-container.light #app-footer .text-slate-500 {
+  color: #6c757d;
+}
+
+#app-root-container.light #app-footer .text-slate-600 {
+  color: #495057;
+}
+
+#app-root-container.light #app-footer .text-slate-400 {
+  color: #0d6efd;
+}
+
+/* Blue gradient overrides for architecture blocks */
+#app-root-container.light .bg-gradient-to-r.from-blue-900\/40 {
+  background-image: linear-gradient(to right, #eef2f6, #f3f4f6);
+  border-color: #dee2e6;
+}
+
+#app-root-container.light .h-10.w-10.bg-slate-800 {
+  background-color: #e9ecef;
+}
+
+#app-root-container.light .h-10.w-10.bg-slate-800 svg {
+  color: #495057;
+}
+
+#app-root-container.light #architecture-highlights .text-slate-400 {
+  color: #495057;
+}
+
+/* ==========================================================================
+   DARK MODE PREMIUM BOOTSTRAP 5 DARK THEME
+   ========================================================================== */
+
+#app-root-container:not(.light) {
+  background-color: #0f111a; /* Soft deep space background */
+  color: #e2e8f0;
+}
+
+/* Dark mode inputs style copy of Bootstrap 5 forms */
+#app-root-container:not(.light) input[type="text"],
+#app-root-container:not(.light) input[type="number"],
+#app-root-container:not(.light) select {
+  background-color: #121420 !important;
+  color: #f1f5f9 !important;
+  border-color: #1e293b !important;
+  border-radius: 0.375rem !important;
+  font-family: "Kanit", sans-serif !important;
+}
+
+#app-root-container:not(.light) input[type="text"]:focus,
+#app-root-container:not(.light) input[type="number"]:focus,
+#app-root-container:not(.light) select:focus {
+  border-color: #4f46e5 !important;
+  box-shadow: 0 0 0 0.25rem rgba(79, 70, 229, 0.3) !important;
+}
